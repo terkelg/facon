@@ -22,7 +22,7 @@ jobs:
     - name: Install
       run: |
         npm install
-        npm install -g nyc
+        npm install -g nyc@15.1.0
 
     - name: Test w/ Coverage
       run: npx nyc --include=src npm test
