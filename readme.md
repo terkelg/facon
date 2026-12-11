@@ -68,24 +68,25 @@ The script can also be directly included from [unpkg.com](https://unpkg.com):
 import f from 'facon';
 
 // Create a <b> DOM element
-let node = f`<b>Hello World</b>`;
-document.body.appendChild(node);
+const hello = f`<b>Hello World</b>`;
+document.body.appendChild(hello);
 
 // Create nested elements, and extract references
-let node = f`
+const node = f`
 <div>
   <h1 ref="title">Façon</h1>
   <p ref="body">Create nested DOM elements with manner</p>
 </div>
 `;
+const {title, body} = node.collect();
+title.textContent = 'Hello World';
 document.body.appendChild(node);
 
-let {title, body} = node.collect();
-title.textContent = 'Hello World';
-
-// DOM node appends
-let child = f`<b>Hello World</b>`;
-let parent = f`<div>${child}</div>`;
+// Interpolate an existing DOM element
+const child = document.createElement('b');
+child.textContent = 'Hello World';
+const parent = f`<div>${child}</div>`;
+document.body.appendChild(parent);
 ```
 
 
@@ -113,7 +114,7 @@ let node = f`<div>${myNode}</div>`;
 ### node.collect(options)
 Returns: `Object`
 
-Method for extracting DOM references. E.g:
+Method for extracting DOM references. Call `collect()` before appending the fragment, since appending moves its children into the document. For example:
 
 ```js
 const node = f`
@@ -133,7 +134,7 @@ let {title, list, items} = node.collect();
 // ~> node is by default the outer most element.
 ```
 
-#### options.ref
+#### options.attr
 Type: `String`<br>
 Default: `ref`
 
