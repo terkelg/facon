@@ -1,12 +1,11 @@
 export default function h(strings, ...args) {
   const template = document.createElement(`template`);
-
-  template.innerHTML = args.reduce((prev, value, i) =>
-    prev + (value instanceof HTMLElement ? `<b append=${i}></b>` : value) + strings[i + 1],
-    strings[0]
-  );
-
   const content = template.content;
+
+  template.innerHTML = args.reduce((prev, value, i) => {
+    const append = value instanceof HTMLElement || value instanceof content.constructor;
+    return prev + (append ? `<b append=${i}></b>` : value) + strings[i + 1];
+  }, strings[0]);
 
   content.querySelectorAll(`[append]`).forEach(refNode => {
     refNode.parentNode.insertBefore(args[refNode.getAttribute('append')], refNode);

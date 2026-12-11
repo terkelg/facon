@@ -126,6 +126,15 @@ test('facon: append element', async t => {
   t.end();
 });
 
+test('facon: append a nested fragment', async t => {
+  const child = f`<span>first</span><em>second</em>`;
+  const first = child.firstChild;
+  const outer = f`<div>before${child}after</div>`;
+  t.is(outer.querySelector('span'), first, 'moves the original node');
+  t.is(s(outer), '<div>before<span>first</span><em>second</em>after</div>');
+  t.end();
+});
+
 test('facon: append string', async t => {
   let str = 'Hello';
   let el = f`<div>${str}</div>`;
